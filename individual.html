@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Item Details</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#e5c9c9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.item-card{
+    background:white;
+    width:350px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.item-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:22px;
+    color:#1e73be;
+    font-weight:bold;
+    margin:5px 0 10px;
+}
+
+.description{
+    margin:10px 0;
+}
+
+.rating{
+    margin:10px 0;
+    color:#ffb400;
+    font-size:20px;
+}
+
+.seller{
+    background:#f3f3f3;
+    padding:10px;
+    border-radius:10px;
+    margin:15px 0;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+}
+
+.rent-btn{
+    background:#ffb400;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+}
+
+.chat-btn{
+    background:#1e73be;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="item-card">
+
+    <div class="top">
+        <h3>Item Details</h3>
+        <a href="home.html">✖</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1a9" alt="Speaker">
+
+    <h2>Bluetooth Speaker</h2>
+
+    <p class="price">₹100/day</p>
+
+    <div class="rating">
+        ★★★★☆
+    </div>
+
+    <div class="description">
+        Portable Bluetooth speaker with powerful sound. Perfect for small gatherings and trips.
+    </div>
+
+    <div class="seller">
+        <strong>Rahul S.</strong><br>
+        3rd Year, CSE
+    </div>
+
+    <div class="buttons">
+        <button class="rent-btn">Request Rent</button>
+        <button class="chat-btn">Chat</button>
+    </div>
+
+</div>
+
+</body>
+</html>

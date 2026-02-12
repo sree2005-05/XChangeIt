@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Buy Items - XChangeIt</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:0}
+.navbar{
+display:flex;justify-content:space-between;
+padding:15px 50px;background:white;
+box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.logo{font-size:24px;font-weight:bold;color:#1e73be}
+.logo span{color:#ffb400}
+
+.container{padding:40px 50px}
+.card-container{display:flex;flex-wrap:wrap;gap:20px}
+.card{
+background:white;width:250px;border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+overflow:hidden;
+}
+.card img{width:100%;height:150px;object-fit:cover}
+.card-content{padding:15px}
+.card-content p{font-weight:bold}
+button{
+background:#1e73be;color:white;border:none;
+padding:7px 12px;border-radius:6px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<div class="logo">XChange<span>It</span></div>
+<button onclick="window.location.href='home.html'">Home</button>
+</div>
+
+<div class="container">
+<h2>Available Items</h2>
+<div class="card-container" id="items"></div>
+</div>
+
+<script>
+let products=JSON.parse(localStorage.getItem("products")) || [];
+
+let container=document.getElementById("items");
+
+products.forEach(p=>{
+container.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button>Buy Now</button>
+</div>
+</div>
+`;
+});
+</script>
+
+</body>
+</html>

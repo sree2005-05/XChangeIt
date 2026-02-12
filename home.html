@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>XChangeIt - Home</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+body{ background:#f4f6f9; }
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+.logo{ font-size:24px; font-weight:bold; color:#1e73be; }
+.logo span{ color:#ffb400; }
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+.nav-links li{
+    cursor:pointer;
+}
+
+.login-btn{
+    background:#1e73be;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(to right,#1e73be,#155a96);
+    color:white;
+    padding:80px 50px;
+    text-align:center;
+}
+.hero h1{ font-size:32px; margin-bottom:10px; }
+
+.primary-btn,.secondary-btn{
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    border:none;
+}
+.primary-btn{ background:#ffb400; margin-right:10px; }
+.secondary-btn{ background:white; color:#1e73be; }
+
+/* CATEGORY */
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+    background:white;
+}
+.category{
+    background:#eaf3fb;
+    padding:10px 15px;
+    border-radius:20px;
+}
+
+/* FEATURED */
+.featured{ padding:40px 50px; }
+.card-container{ display:flex; gap:20px; }
+
+.card{
+    background:white;
+    width:250px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+}
+.card-content{ padding:15px; }
+.card-content p{ font-weight:bold; margin-bottom:10px; }
+.card-content button{
+    background:#1e73be;
+    color:white;
+    border:none;
+    padding:7px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* SELL SECTION */
+.sell-section{
+    background:white;
+    margin:40px 50px;
+    padding:30px;
+    border-radius:10px;
+}
+.sell-section input,
+.sell-section textarea,
+.sell-section select{
+    width:100%;
+    padding:8px;
+    margin:5px 0 15px;
+}
+.form-row{ display:flex; gap:20px; }
+.submit-btn{
+    background:#1e73be;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">XChange<span>It</span></div>
+    <ul class="nav-links">
+        <li onclick="location.reload()">Home</li>
+        <li onclick="goToBuy()">Buy</li>
+        <li onclick="scrollToSell()">Sell</li>
+        <li>Rent</li>
+        <li>Requests</li>
+        <li>Chat</li>
+    </ul>
+    <button class="login-btn">Login/Register</button>
+</nav>
+
+<section class="hero">
+    <h1>Buy, Sell & Rent Items Inside Your Campus</h1>
+    <p>Save money. Share resources. Help juniors.</p>
+   
+</section>
+
+<section class="categories">
+    <div class="category">📚 Books</div>
+    <div class="category">💻 Electronics</div>
+    <div class="category">🧪 Lab Equipment</div>
+    <div class="category">🎉 Event Essentials</div>
+    <div class="category">🧴 Daily Use</div>
+</section>
+
+<section class="featured">
+    <h2>Featured Listings</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581090700227-1e8a2c8c7b9f">
+            <div class="card-content">
+                <h3>Scientific Calculator</h3>
+                <p>₹300</p>
+                <button onclick="goToBuy()">Buy Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sell-section"> <h2>Sell an Item</h2> <form> <label>Item Name:</label> <input type="text"> <label>Upload Image:</label> <input type="file"> <label>Description:</label> <textarea></textarea> <div class="form-row"> <div> <label>Price:</label> <input type="number"> </div> <div> <label>Category:</label> <select> <option>Select</option> <option>Books</option> <option>Electronics</option> </select> </div> </div> <div class="radio-group"> <input type="radio" name="type" checked> Sell <input type="radio" name="type"> Rent </div> <button class="submit-btn">Submit Listing</button> </form> </section>
+<script>
+function scrollToSell(){
+    document.getElementById("sell-section").scrollIntoView({behavior:"smooth"});
+}
+
+function goToBuy(){
+    window.location.href="buy.html";
+}
+
+function addProduct(e){
+    e.preventDefault();
+
+    const product={
+        name:document.getElementById("name").value,
+        image:document.getElementById("image").value,
+        price:document.getElementById("price").value
+    };
+
+    let products=JSON.parse(localStorage.getItem("products")) || [];
+    products.push(product);
+    localStorage.setItem("products",JSON.stringify(products));
+
+    alert("Product Added! Check Buy Page.");
+}
+</script>
+
+</body>
+</html>
